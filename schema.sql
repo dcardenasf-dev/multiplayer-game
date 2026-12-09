@@ -1,0 +1,17 @@
+DROP TABLE IF EXISTS matches;
+DROP TABLE IF EXISTS players;
+
+CREATE TABLE players (
+    id SERIAL PRIMARY KEY,
+    username TEXT NOT NULL UNIQUE,
+    elo INTEGER NOT NULL DEFAULT 1000,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE matches (
+    id SERIAL PRIMARY KEY,
+    winner_id INTEGER NOT NULL REFERENCES players(id),
+    loser_id INTEGER NOT NULL REFERENCES players(id),
+    played_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
