@@ -5,8 +5,8 @@ def get_player(cur, username):
     cur.execute("SELECT id, elo FROM players WHERE username = %s", (username,))
     return cur.fetchone()
 
-def record_match(winner_name, loser_name):
-    with psycopg.connect("dbname=juego") as conn:
+def record_match(winner_name, loser_name, dbname="juego"):
+    with psycopg.connect(f"dbname={dbname}") as conn:
         with conn.cursor() as cur:
             winner = get_player(cur, winner_name)
             loser = get_player(cur, loser_name)
